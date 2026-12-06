@@ -18,21 +18,21 @@ mainNav.querySelectorAll('a').forEach(link => {
   });
 });
 
-// Evaluasi: rangkuman dibuat dari perilaku yang benar-benar diamati pendamping
+// Catatan kegiatan berdasarkan pilihan yang dicentang.
 const reflectionButton = document.getElementById('reflectionButton');
 const reflectionResult = document.getElementById('reflectionResult');
 reflectionButton.addEventListener('click', () => {
   const selected = [...document.querySelectorAll('#observationList input:checked')].map(input => input.value);
   if (selected.length === 0) {
-    reflectionResult.textContent = 'Belum ada perilaku yang dipilih. Centang perilaku yang benar-benar terlihat selama kegiatan.';
+    reflectionResult.textContent = 'Belum ada pilihan. Centang hal yang terlihat selama kegiatan.';
     return;
   }
 
   const lines = selected.map((item, index) => `${index + 1}. ${item}`);
-  reflectionResult.textContent = `Rangkuman pengamatan (${selected.length} perilaku):\n${lines.join('\n')}\n\nCatatan: perilaku tersebut menunjukkan praktik kebersamaan dan persatuan dalam kelompok.`;
+  reflectionResult.textContent = `Catatan kegiatan (${selected.length} hal):\n${lines.join('\n')}\n\nKegiatan ini menunjukkan kerja sama dan persatuan dalam kelompok.`;
 });
 
-// Kuis: pertanyaan dapat dibacakan mahasiswa kepada anak-anak setelah permainan
+// Pertanyaan pemantik setelah permainan.
 const questions = [
   {
     question: 'Apa pengertian algoritma, dan contohnya?',
@@ -175,14 +175,13 @@ nextQuestionButton.addEventListener('click', () => {
   }
 });
 
-// Tahun footer otomatis mengikuti tahun saat halaman dibuka
+// Tahun pada bagian bawah halaman.
 document.getElementById('currentYear').textContent = new Date().getFullYear();
 
 renderQuestion();
 
 
 // Gerakan pion pada papan 5 x 5.
-// Setiap tombol arah menggerakkan pion satu petak dengan animasi.
 const routeDirections = {
   up: { symbol: '↑', label: 'atas', row: -1, col: 0 },
   down: { symbol: '↓', label: 'bawah', row: 1, col: 0 },
@@ -224,7 +223,7 @@ function setupRouteBuilder(config) {
     const target = getCell(row, col);
     if (!target) return;
 
-    // Pion diletakkan sebagai lapisan di atas grid agar perpindahannya dapat dianimasikan.
+    // Pion diletakkan di atas grid agar perpindahannya bisa dianimasikan.
     if (pion.parentElement !== boardGrid) boardGrid.appendChild(pion);
 
     const boardRect = boardGrid.getBoundingClientRect();
@@ -418,7 +417,7 @@ function setupRouteBuilder(config) {
   updateControls();
 }
 
-// Papan pertama mengikuti denah fisik kelompok.
+// Denah permainan utama.
 setupRouteBuilder({
   boardGridId: 'demoBoardGrid',
   pionId: 'demoPion',
@@ -432,7 +431,7 @@ setupRouteBuilder({
   blockedCells: ['1,0', '1,2', '1,3', '1,4', '3,1', '3,2', '3,4', '4,4']
 });
 
-// Papan latihan memakai susunan rintangan yang berbeda.
+// Denah latihan dengan susunan rintangan berbeda.
 setupRouteBuilder({
   boardGridId: 'practiceBoardGrid',
   pionId: 'practicePion',
